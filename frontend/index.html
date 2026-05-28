@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rompecabezas — Nuevo</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="card" style="max-width: 560px; margin: 2rem auto">
+        <h1>Nuevo rompecabezas</h1>
+        <p class="muted">
+          Registra la información general una sola vez. Luego registrarás cada pieza en la
+          siguiente pantalla.
+        </p>
+
+        <div id="alert" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="puzzle-form">
+          <label for="name">Nombre *</label>
+          <input type="text" id="name" name="name" required autofocus />
+
+          <label for="brand">Marca</label>
+          <input type="text" id="brand" name="brand" />
+
+          <label for="theme">Temática / descripción de la imagen</label>
+          <input type="text" id="theme" name="theme" />
+
+          <label for="material">Material</label>
+          <input type="text" id="material" name="material" />
+
+          <label for="total_pieces">Número exacto de piezas *</label>
+          <input
+            type="number"
+            id="total_pieces"
+            name="total_pieces"
+            min="1"
+            max="5000"
+            value="30"
+            required
+          />
+          <p class="muted" style="margin-top: -0.5rem">
+            No es un aproximado: si escribes 30, serán exactamente 30 piezas.
+          </p>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="has_board" name="has_board" />
+            <label for="has_board" style="margin: 0"
+              >Usa tablero (armar primero fuera del tablero)</label
+            >
+          </div>
+
+          <label for="notes">Notas</label>
+          <textarea id="notes" name="notes" placeholder="Notas opcionales para el equipo"></textarea>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Crear rompecabezas y registrar piezas</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("puzzle-form");
+      const alertBox = document.getElementById("alert");
+
+      function showError(message) {
+        alertBox.textContent = message;
+        alertBox.classList.remove("hidden", "alert-success");
+        alertBox.classList.add("alert-error");
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        alertBox.classList.add("hidden");
+
+        const payload = {
+          name: document.getElementById("name").value.trim(),
+          brand: document.getElementById("brand").value.trim() || null,
+          theme: document.getElementById("theme").value.trim() || null,
+          material: document.getElementById("material").value.trim() || null,
+          total_pieces: Number(document.getElementById("total_pieces").value),
+          has_board: document.getElementById("has_board").checked,
+          notes: document.getElementById("notes").value.trim() || null,
+        };
+
+        try {
+          const response = await fetch("/api/puzzles", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await response.json();
+          if (!response.ok) {
+            showError(data.detail || "No se pudo crear el rompecabezas");
+            return;
+          }
+          window.location.href = `/register?puzzle=${data.id}`;
+          sessionStorage.setItem("lastPuzzleId", data.id);
+        } catch (error) {
+          showError("Error de red. ¿Está corriendo el servidor?");
+        }
+      });
+    </script>
+  </body>
+</html>

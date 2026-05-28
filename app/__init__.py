@@ -1,0 +1,1 @@
+"""Puzzle solver application package."""

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rompecabezas — Demo del profesor</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="register-header">
+        <div>
+          <h1 id="puzzle-title">Demo del profesor</h1>
+          <p class="muted" id="puzzle-subtitle">Rompecabezas desarmado — sigue el guion paso a paso</p>
+        </div>
+        <div class="header-actions">
+          <a id="register-link" href="/register" class="btn btn-secondary btn-small">Registrar piezas</a>
+          <a href="/" class="btn btn-secondary btn-small">Nuevo rompecabezas</a>
+        </div>
+      </div>
+
+      <div id="alert" class="alert alert-error hidden" role="alert"></div>
+      <div id="info" class="alert hidden" role="status"></div>
+
+      <div id="setup-panel" class="card">
+        <h2>Comenzar armado</h2>
+        <p class="muted">
+          El rompecabezas está desarmado. El profesor elige <strong>una pieza cualquiera</strong> para
+          empezar. El guion usa el mapa que registraron con el rompecabezas aún armado.
+        </p>
+
+        <div id="fragment-summary" class="fragment-box hidden"></div>
+
+        <label for="start-piece">Número de la pieza inicial</label>
+        <input type="number" id="start-piece" min="1" required />
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="start-demo-btn">Iniciar demo</button>
+        </div>
+      </div>
+
+      <div id="demo-panel" class="hidden">
+        <div class="demo-progress card">
+          <div class="demo-progress-row">
+            <span id="step-counter">Paso 1 de 1</span>
+            <span id="assembled-counter" class="muted"></span>
+          </div>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="card demo-instruction-card">
+          <p class="step-label" id="step-label">Colocar pieza inicial</p>
+          <p class="demo-instruction" id="instruction-text"></p>
+          <p class="muted" id="step-meta"></p>
+        </div>
+
+        <div class="actions demo-actions">
+          <button type="button" class="btn btn-secondary" id="prev-btn" disabled>Anterior</button>
+          <button type="button" class="btn btn-primary" id="next-btn">Siguiente paso</button>
+          <button type="button" class="btn btn-danger" id="mark-missing-btn">
+            Marcar pieza faltante y replanificar
+          </button>
+          <button type="button" class="btn btn-secondary" id="restart-btn">Cambiar pieza inicial</button>
+        </div>
+
+        <div class="card demo-side-panel">
+          <h3 style="margin-top: 0; font-size: 1rem">En la mesa</h3>
+          <p id="placed-list" class="muted">—</p>
+          <h3 style="font-size: 1rem">Piezas faltantes</h3>
+          <p id="missing-list" class="muted">—</p>
+          <div id="warnings-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/demo.js"></script>
+  </body>
+</html>

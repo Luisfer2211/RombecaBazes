@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rompecabezas — Registrar piezas</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="register-header">
+        <div>
+          <h1 id="puzzle-title">Registrar piezas</h1>
+          <p class="progress" id="progress-text">0 / 0 registradas</p>
+        </div>
+        <div class="header-actions">
+          <label class="checkbox-row missing-toggle-row" id="missing-toggle-row" style="margin: 0">
+            <input type="checkbox" id="missing-toggle" />
+            <span>Marcar pieza actual como faltante</span>
+          </label>
+          <a
+            href="http://localhost:7474"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-secondary btn-small"
+            >Neo4j Browser</a
+          >
+          <a id="demo-link" href="/demo" class="btn btn-secondary btn-small">Demo del profesor</a>
+          <a href="/" class="btn btn-secondary btn-small">Nuevo rompecabezas</a>
+        </div>
+      </div>
+
+      <div id="alert" class="alert alert-error hidden" role="alert"></div>
+      <div id="success" class="alert alert-success hidden" role="status"></div>
+
+      <div id="completion-panel" class="card hidden">
+        <h2>Todas las piezas registradas</h2>
+        <p class="muted" id="completion-summary">
+          Registraste el número exacto de piezas. Revisa la lista y corrige si hace falta.
+        </p>
+        <ul class="piece-list piece-list-detailed" id="completion-piece-list"></ul>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="add-another-piece-btn">
+            Agregar otra pieza
+          </button>
+        </div>
+      </div>
+
+      <div id="registration-form-panel" class="register-layout">
+        <div class="card">
+          <form id="piece-form">
+            <input type="hidden" id="edit-mode" value="create" />
+
+            <label for="number">Número de pieza *</label>
+            <input type="number" id="number" name="number" min="1" required />
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="is_border" />
+              <label for="is_border" style="margin: 0">Pieza de borde</label>
+            </div>
+
+            <div id="border-sides-group" class="hidden">
+              <span class="muted">Lado(s) de borde — uno o dos si es esquina</span>
+              <div class="border-sides">
+                <label><input type="checkbox" name="border_side" value="N" /> N</label>
+                <label><input type="checkbox" name="border_side" value="S" /> S</label>
+                <label><input type="checkbox" name="border_side" value="E" /> E</label>
+                <label><input type="checkbox" name="border_side" value="W" /> W</label>
+              </div>
+            </div>
+
+            <label for="principal_color">Color o patrón principal *</label>
+            <input
+              type="text"
+              id="principal_color"
+              name="principal_color"
+              placeholder="ej. verde, rayas rojo/blanco"
+              required
+            />
+
+            <details class="collapsible">
+              <summary>Notas de forma (opcional)</summary>
+              <textarea id="shape_notes" name="shape_notes"></textarea>
+            </details>
+
+            <h2 style="font-size: 1.1rem; margin-top: 1.25rem">Conexiones</h2>
+            <p class="muted">
+              <strong>Mi lado</strong> = borde de <em>esta</em> pieza donde está la flecha de color
+              (hacia el vecino). Cada pieza guarda su propio lado; si editas la pieza B no cambias
+              el lado registrado en la pieza A.
+            </p>
+
+            <table class="connections-table">
+              <thead>
+                <tr>
+                  <th>Vecino</th>
+                  <th>Color de flecha</th>
+                  <th>Mi lado</th>
+                  <th>Mi tipo</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="connections-body"></tbody>
+            </table>
+
+            <button type="button" class="btn btn-secondary btn-small" id="add-connection">
+              + Agregar conexión
+            </button>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">
+                Guardar pieza <kbd>Ctrl+Enter</kbd>
+              </button>
+              <button type="button" class="btn btn-secondary" id="clear-btn">
+                Limpiar formulario <kbd>Esc</kbd>
+              </button>
+              <button type="button" class="btn btn-danger hidden" id="delete-btn">Eliminar pieza</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h2 style="font-size: 1rem">Piezas registradas</h2>
+          <p class="muted">Clic en una fila para editar. El vecino se elige de la lista.</p>
+          <ul class="piece-list" id="piece-list"></ul>
+          <div class="actions" id="sidebar-add-wrap" style="margin-top: 1rem">
+            <button type="button" class="btn btn-secondary btn-small hidden" id="sidebar-add-piece-btn">
+              Agregar otra pieza
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script src="/static/register.js"></script>
+  </body>
+</html>
